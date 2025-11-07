@@ -1,0 +1,34 @@
+<section>
+    <app-header-dialog [title]="title()" (close)="close()"></app-header-dialog>
+
+    <form [formGroup]="formProduct" class="form-grid">
+        @for (item of iteratorForm(); track $index) {
+            <mat-form-field class="form-field" appearance="outline">
+                <mat-label>{{item.label}}</mat-label>
+                <input [type]="item.type" matInput [formControlName]="item.formControlName"
+                    [placeholder]="item.placeholder">
+                @if (isValidField(item.formControlName,formProduct)) {
+                <mat-error>
+                    {{ getFieldErrors(item.formControlName,formProduct) }}
+                </mat-error>
+                }
+            </mat-form-field>
+        }
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label>Estado</mat-label>
+            <mat-select placeholder="Placeholder" formControlName="status">
+                @for (item of optionsStatus(); track $index) {
+                <mat-option [value]="item.value">
+                    {{item.label}}
+                </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </form>
+
+    <mat-dialog-actions>
+        <app-footer-dialog [title]='titleButton()' [buttonDisabled]="formProduct.invalid"
+            (submit)="submitForm()"></app-footer-dialog>
+    </mat-dialog-actions>
+
+</section>

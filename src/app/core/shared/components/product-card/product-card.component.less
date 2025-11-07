@@ -1,0 +1,46 @@
+.product-card {
+  max-width: 320px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  mat-card-header {
+    padding-bottom: 0;
+  }
+
+  mat-card-content {
+    font-size: 14px;
+    line-height: 1.5;
+
+    p {
+      margin: 0.25rem 0;
+    }
+
+    mat-chip {
+      margin-left: 1rem;
+      text-transform: capitalize;
+      font-weight: 500;
+    }
+  }
+
+  mat-card-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  .active {
+    color: #4caf50;
+  }
+
+  .inactive {
+    color: #f44336;
+  }
+}

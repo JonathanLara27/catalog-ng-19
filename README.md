@@ -1,59 +1,113 @@
-# CatalogNg19
+# 🛒 catalog-ng-19 – Angular SPA for Product Management
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+**catalog-ng-19** es una aplicación web construida con **Angular 19+** que permite visualizar, crear y gestionar un catálogo de productos.  
+Está diseñada como una **prueba técnica modular**, con enfoque en **buenas prácticas de arquitectura**, **UI/UX** y **reactividad**.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Características
 
-```bash
-ng serve
+- 📦 Listado de productos con búsqueda y filtro por estado (`active` / `inactive`)
+- 📝 Formulario de creación con validaciones básicas
+- 🔍 Vista detallada por ruta dinámica (`/product/:id`)
+- ⏳ Estados de carga y vacíos
+- ✅ Test unitario simple para el servicio de productos
+- 🧠 Arquitectura modular con componentes *standalone* y *Signals*
+
+---
+
+## 🧱 Stack tecnológico
+
+- **Angular 19+** con *Standalone Components* y *Signals*
+- **Angular Material** para la interfaz de usuario
+- **JSON Server** como backend simulado
+- **RxJS / Signals** para manejo reactivo de datos
+- **LESS** para estilos modulares y escalables
+
+---
+
+## 📁 Estructura del proyecto
+
+```
+src/
+├── app/
+│   ├── core/               # Servicios globales, interceptores
+│   ├── shared/             # Componentes reutilizables, interfaces
+│   └── features/
+│       ├── catalog/        # Listado y creación de productos
+│       └── product-detail/ # Vista individual
+└── mock/
+    └── server.js           # Configuración de JSON Server
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🧪 Datos de ejemplo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```json
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Taza Cerámica",
+      "sku": "TAZ-001",
+      "price": 9.99,
+      "stock": 50,
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Camisa Negra",
+      "sku": "CAM-NEG-002",
+      "price": 19.99,
+      "stock": 15,
+      "status": "active"
+    }
+  ]
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## ⚙️ Scripts disponibles
+
+```json
+"scripts": {
+  "start": "ng serve",
+  "mock-api": "node mock/server.js",
+  "test": "ng test"
+}
 ```
 
-## Building
-
-To build the project run:
+### Ejecución rápida
 
 ```bash
-ng build
+npm install
+npm run mock-api
+npm run start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 📡 API simulada
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- **Base URL:** `http://localhost:3000/products`
+- **Métodos soportados:** `GET`, `POST`, `PUT`, `DELETE`
+
+---
+
+## 🧩 Testing
+
+Ejecutar pruebas unitarias con:
 
 ```bash
-ng test
+npm run test
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 🧔 Autor
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Jonathan Lara**  
+📧 [jonathanlara.dev@gmail.com](mailto:jonathanlara.dev@gmail.com)  
+🌐 [github.com/JonathanLara27](https://github.com/JonathanLara27)

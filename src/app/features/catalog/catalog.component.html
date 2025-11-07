@@ -1,0 +1,50 @@
+<app-page-header [title]="titlePage()"></app-page-header>
+
+<section class="section-filter">
+
+    <form [formGroup]="form">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label> {{labelSearchInput()}}</mat-label>
+            <input matInput
+                formControlName="search"
+                [placeholder]="placeHolderSearchInput()"
+            >
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label> {{labelSearchStatus()}}</mat-label>
+            <mat-select formControlName="status">
+                @for (option of optionsStatusFilter(); track $index) {
+                    <mat-option [value]="option.value">
+                        {{option.label}}
+                    </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </form>
+</section>
+
+<section>
+    @if (isLoadingProducts()) {
+        <mat-progress-bar
+            mode="indeterminate">
+        </mat-progress-bar>
+    }
+</section>
+
+<div class="button-center">
+    <button mat-raised-button
+        (click)="openModalCreateProduct()"
+    >{{createButtonLabel()}}</button>
+</div>
+
+@if(!isLoadingProducts()){
+    <div class="catalog-grid">
+        @for (product of products(); track $index) {
+            <app-product-card [product]="product" (action)="handleProductAction($event)"></app-product-card>
+        }@empty {
+            <p class="no-products-message"> {{emptyProducts()}}</p>
+        }
+    </div>
+}
+

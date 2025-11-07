@@ -1,0 +1,28 @@
+<app-page-header [title]="title()"></app-page-header>
+
+<div>
+    @if (isLoading()) {
+    <mat-progress-bar mode="indeterminate">
+    </mat-progress-bar>
+    }
+</div>
+
+<div class="button-center">
+    <button mat-raised-button (click)="navigateToCatalog()">{{buttonLabelBack()}}</button>
+</div>
+
+
+<form  [formGroup]="form" class="form-grid">
+    @for (item of iteratorForm(); track $index) {
+    <mat-form-field class="form-field" appearance="outline">
+        <mat-label>{{item.label}}</mat-label>
+        <input [type]="item.type" matInput [formControlName]="item.formControlName" [placeholder]="item.placeholder"
+        [readonly]="true">
+        @if (isValidField(item.formControlName,form)) {
+        <mat-error>
+            {{ getFieldErrors(item.formControlName,form) }}
+        </mat-error>
+        }
+    </mat-form-field>
+    }
+</form>

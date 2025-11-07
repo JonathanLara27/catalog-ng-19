@@ -1,0 +1,28 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "asdawd",
+      "sku": "aaaaaaaaaaaa",
+      "price": "2",
+      "stock": "1",
+      "status": "inactive"
+    },
+    {
+      "id": "2",
+      "name": "Camisa Negra",
+      "sku": "CAM-NEG-002",
+      "price": 19.99,
+      "stock": 15,
+      "status": "active"
+    },
+    {
+      "name": "asd222",
+      "sku": "11111111111a",
+      "price": "2",
+      "stock": "2",
+      "status": "active",
+      "id": "QQK8zxR"
+    }
+  ]
+}

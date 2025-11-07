@@ -1,0 +1,38 @@
+<mat-card class="product-card">
+    <mat-card-header>
+        <mat-card-title>{{ product().name }}</mat-card-title>
+        <mat-card-subtitle> {{skuLabel()}} {{ product().sku }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+        <p><strong> {{priceLabel()}} </strong> ${{ product().price }}</p>
+        <p><strong> {{stockLabel()}}</strong> {{ product().stock }}</p>
+        <p>
+            <strong> {{statusLabel()}}</strong>
+            <mat-chip >
+                <span [class]="product().status === 'active'? 'active': 'inactive'">
+                    {{ product().status }}
+                </span>
+            </mat-chip>
+        </p>
+    </mat-card-content>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-actions>
+        <button mat-button color="primary" aria-label="View product" 
+        [matTooltip]="viewDetailsTooltip()"
+        (click)="emitViewDetails()"
+        >
+            <mat-icon>visibility</mat-icon>
+            {{viewDetailsButtonLabel()}}
+        </button>
+        <button mat-button color="accent" aria-label="Edit product"
+         [matTooltip]="editTooltip()"
+        (click)="emitEditProduct()"
+         >
+            <mat-icon>edit</mat-icon>
+            {{editButtonLabel()}}
+        </button>
+    </mat-card-actions>
+</mat-card>
